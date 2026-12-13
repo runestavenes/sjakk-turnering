@@ -14,8 +14,8 @@
     function renderCompliments() {
         const items = tournament?.compliments || [];
         byId('score-compliments').innerHTML = items.length
-            ? items.map(item => `<article class="compliment-item"><blockquote>“${App.escapeHTML(item.text)}”</blockquote><div class="compliment-meta">For ${App.escapeHTML(item.recipientName)} · ${item.anonymous ? 'Anonymous' : `From ${App.escapeHTML(item.authorName)}`}</div></article>`).join('')
-            : '<p class="empty-state">No compliments yet.</p>';
+            ? items.map(item => `<article class="compliment-item"><blockquote>“${App.escapeHTML(item.text)}”</blockquote><div class="compliment-meta">Til ${App.escapeHTML(item.recipientName)} · ${item.anonymous ? 'Anonym' : `Fra ${App.escapeHTML(item.authorName)}`}</div></article>`).join('')
+            : '<p class="empty-state">Ingen komplimenter ennå.</p>';
     }
 
     function renderMatches() {
@@ -23,29 +23,29 @@
         if (!player) return;
         byId('player-login-panel').hidden = true;
         byId('my-games-panel').hidden = false;
-        byId('player-greeting').textContent = `${player.name} · My matches`;
+        byId('player-greeting').textContent = `${player.name} · Mine kamper`;
         const matches = tournament.matches.filter(match => match.whitePlayerId === playerId || match.blackPlayerId === playerId);
         byId('my-match-list').innerHTML = matches.length
             ? matches.map(match => {
-                if (match.bye) return `<article class="my-match-card"><div><h3>Round ${match.round} · Bye</h3><p>Full point awarded</p></div></article>`;
+                if (match.bye) return `<article class="my-match-card"><div><h3>Runde ${match.round} · Frirunde</h3><p>Du får ett poeng</p></div></article>`;
                 const opponentId = match.whitePlayerId === playerId ? match.blackPlayerId : match.whitePlayerId;
-                const opponent = tournament.players.find(item => item.id === opponentId)?.name || 'Opponent';
-                const color = match.whitePlayerId === playerId ? 'White' : 'Black';
-                return `<article class="my-match-card"><div><h3>Round ${match.round} · ${App.escapeHTML(opponent)}</h3><p>You play ${color.toLowerCase()} · ${App.escapeHTML(App.outcomeLabel(match.result, match))}</p></div><span class="board-color ${color === 'Black' ? 'black' : ''}"></span>${match.result
-                    ? '<div class="result-confirmed">Result recorded. Contact an admin for a correction.</div>'
-                    : `<div class="match-result-controls"><button class="button button-secondary" data-result="win" data-match="${match.id}" type="button">I won</button><button class="button button-secondary" data-result="draw" data-match="${match.id}" type="button">Draw</button><button class="button button-secondary" data-result="loss" data-match="${match.id}" type="button">I lost</button></div>`}</article>`;
+                const opponent = tournament.players.find(item => item.id === opponentId)?.name || 'Motspiller';
+                const isWhite = match.whitePlayerId === playerId;
+                return `<article class="my-match-card"><div><h3>Runde ${match.round} · ${App.escapeHTML(opponent)}</h3><p>Du spiller ${isWhite ? 'hvit' : 'svart'} · ${App.escapeHTML(App.outcomeLabel(match.result, match))}</p></div><span class="board-color ${isWhite ? '' : 'black'}"></span>${match.result
+                    ? '<div class="result-confirmed">Resultatet er registrert. Kontakt en administrator for å rette det.</div>'
+                    : `<div class="match-result-controls"><button class="button button-secondary" data-result="win" data-match="${match.id}" type="button">Jeg vant</button><button class="button button-secondary" data-result="draw" data-match="${match.id}" type="button">Remis</button><button class="button button-secondary" data-result="loss" data-match="${match.id}" type="button">Jeg tapte</button></div>`}</article>`;
             }).join('')
-            : '<p class="empty-state">No matches yet. Ask an admin to generate the schedule.</p>';
+            : '<p class="empty-state">Ingen kamper ennå. Be en administrator lage kampoppsettet.</p>';
     }
 
     async function loadTournament() {
         const result = await App.api('/state');
         tournament = result.tournament;
         const players = tournament?.players || [];
-        byId('score-tournament-title').textContent = tournament?.name || 'No active tournament';
-        byId('score-status').textContent = tournament ? tournament.status : 'Not started';
-        byId('player-select').innerHTML = '<option value="">Choose your name</option>' + players.map(player => `<option value="${App.escapeHTML(player.id)}">${App.escapeHTML(player.name)}</option>`).join('');
-        byId('compliment-recipient').innerHTML = '<option value="">Choose a colleague</option>' + players.map(player => `<option value="${App.escapeHTML(player.id)}">${App.escapeHTML(player.name)}</option>`).join('');
+        byId('score-tournament-title').textContent = tournament?.name || 'Ingen aktiv turnering';
+        byId('score-status').textContent = tournament ? ({ active: 'Aktiv', complete: 'Fullført', archived: 'Arkivert' })[tournament.status] || 'Turnering' : 'Ikke startet';
+        byId('player-select').innerHTML = '<option value="">Velg navnet ditt</option>' + players.map(player => `<option value="${App.escapeHTML(player.id)}">${App.escapeHTML(player.name)}</option>`).join('');
+        byId('compliment-recipient').innerHTML = '<option value="">Velg en kollega</option>' + players.map(player => `<option value="${App.escapeHTML(player.id)}">${App.escapeHTML(player.name)}</option>`).join('');
         renderCompliments();
         if (token && playerId) {
             if (players.some(player => player.id === playerId)) {
@@ -78,7 +78,7 @@
         try {
             await App.api(`/player/tournaments/${tournament.id}/matches/${button.dataset.match}/result`, { method: 'PATCH', token, body: { result: button.dataset.result } });
             await loadTournament();
-            setMessage('score-message', 'Result recorded and standings updated.');
+            setMessage('score-message', 'Resultatet er registrert og tabellen er oppdatert.');
         } catch (error) { setMessage('score-message', error.message, true); }
     });
 
@@ -108,7 +108,7 @@
             byId('compliment-text').value = '';
             byId('compliment-anonymous').checked = false;
             await loadTournament();
-            setMessage('compliment-message', 'Compliment sent.');
+            setMessage('compliment-message', 'Komplimentet er sendt.');
         } catch (error) { setMessage('compliment-message', error.message, true); }
     });
 

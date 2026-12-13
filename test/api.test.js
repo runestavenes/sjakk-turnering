@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const { hashPin } = require('../server/auth');
 
 let server;
 let baseUrl;
@@ -53,8 +54,31 @@ test('admin, player, result and compliment flows preserve authorization and scor
             method: 'POST', token: adminToken, body: { name }
         });
         assert.equal(result.status, 201);
+        assert.match(result.body.pin, /^\d{4}$/);
         roster.push({ ...result.body.player, pin: result.body.pin });
     }
+    const adminState = await request('/admin/state', { token: adminToken });
+    assert.equal(Object.hasOwn(adminState.body.tournaments[0].players[0], 'hash'), false);
+    assert.equal(Object.hasOwn(adminState.body.tournaments[0].players[0], 'salt'), false);
+    const kingPath = `/admin/tournaments/${tournamentId}/players/${roster[1].id}`;
+    assert.equal((await request(kingPath, { method: 'PATCH', body: { isKing: true } })).status, 401);
+    assert.equal((await request(kingPath, { method: 'PATCH', token: adminToken, body: { isKing: 'true' } })).status, 400);
+    assert.equal((await request(kingPath, { method: 'PATCH', token: adminToken, body: { isKing: true } })).status, 200);
+
+    const backup = await request('/admin/backup', { token: adminToken });
+    Object.assign(backup.body.tournaments[0].players[0], hashPin('123456'));
+    assert.equal((await request('/admin/backup', { method: 'POST', token: adminToken, body: backup.body })).status, 200);
+    assert.equal((await request('/auth/player', {
+        method: 'POST', body: { playerId: roster[0].id, pin: '123456' }
+    })).status, 200);
+    const reset = await request(`/admin/tournaments/${tournamentId}/players/${roster[0].id}/reset-pin`, {
+        method: 'POST', token: adminToken, body: {}
+    });
+    assert.match(reset.body.pin, /^\d{4}$/);
+    assert.equal((await request('/auth/player', {
+        method: 'POST', body: { playerId: roster[0].id, pin: '123456' }
+    })).status, 401);
+    roster[0].pin = reset.body.pin;
     const schedule = await request(`/admin/tournaments/${tournamentId}/schedule`, { method: 'POST', token: adminToken, body: {} });
     assert.equal(schedule.status, 200);
     const matches = schedule.body.matches.filter(match => !match.bye);
@@ -66,7 +90,8 @@ test('admin, player, result and compliment flows preserve authorization and scor
     assert.equal(playerLogin.status, 200);
     const playerToken = playerLogin.body.token;
     const playerMatch = matches.find(match =>
-        match.whitePlayerId === roster[0].id || match.blackPlayerId === roster[0].id
+        [match.whitePlayerId, match.blackPlayerId].includes(roster[0].id) &&
+        [match.whitePlayerId, match.blackPlayerId].includes(roster[1].id)
     );
     const foreignMatch = matches.find(match =>
         match.whitePlayerId !== roster[0].id && match.blackPlayerId !== roster[0].id
@@ -80,6 +105,13 @@ test('admin, player, result and compliment flows preserve authorization and scor
         method: 'PATCH', token: playerToken, body: { result: playerMatch.whitePlayerId === roster[0].id ? 'win' : 'loss' }
     });
     assert.equal(submitted.status, 200);
+    const marked = await request('/state');
+    assert.equal(marked.body.tournament.players.find(player => player.id === roster[1].id).isKing, true);
+    assert.deepEqual(marked.body.tournament.standings.find(row => row.playerId === roster[0].id).kingVictories, [roster[1].id]);
+    assert.equal((await request(kingPath, { method: 'PATCH', token: adminToken, body: { isKing: false } })).status, 200);
+    const unmarked = await request('/state');
+    assert.deepEqual(unmarked.body.tournament.standings.find(row => row.playerId === roster[0].id).kingVictories, []);
+    assert.equal((await request(kingPath, { method: 'PATCH', token: adminToken, body: { isKing: true } })).status, 200);
     const duplicate = await request(`/player/tournaments/${tournamentId}/matches/${playerMatch.id}/result`, {
         method: 'PATCH', token: playerToken, body: { result: 'draw' }
     });
@@ -91,6 +123,7 @@ test('admin, player, result and compliment flows preserve authorization and scor
     assert.equal(corrected.status, 200);
 
     const beforeCompliment = await request('/state');
+    assert.deepEqual(beforeCompliment.body.tournament.standings.find(row => row.playerId === roster[0].id).kingVictories, []);
     const pointsBefore = beforeCompliment.body.tournament.standings.map(row => row.points);
     const compliment = await request(`/player/tournaments/${tournamentId}/compliments`, {
         method: 'POST', token: playerToken,

@@ -88,3 +88,19 @@ test('direct encounter breaks a two-player tie after Buchholz', () => {
     assert.equal(standings[0].buchholz, standings[1].buchholz);
     assert.ok(standings[0].headToHead > standings[1].headToHead);
 });
+
+test('king victories follow actual results for either color and exclude draws and byes', () => {
+    const players = makePlayers(4);
+    players[0].isKing = true;
+    players[1].isKing = true;
+    const matches = [
+        { whitePlayerId: players[2].id, blackPlayerId: players[0].id, result: RESULTS.WHITE_WIN },
+        { whitePlayerId: players[1].id, blackPlayerId: players[2].id, result: RESULTS.BLACK_WIN },
+        { whitePlayerId: players[3].id, blackPlayerId: players[0].id, result: RESULTS.DRAW },
+        { whitePlayerId: players[3].id, blackPlayerId: null, bye: true, result: null }
+    ];
+    const rows = Object.fromEntries(calculateStandings(players, matches).map(row => [row.playerId, row]));
+    assert.deepEqual(rows[players[2].id].kingVictories, [players[0].id, players[1].id]);
+    assert.deepEqual(rows[players[3].id].kingVictories, []);
+    assert.equal(rows[players[0].id].isKing, true);
+});

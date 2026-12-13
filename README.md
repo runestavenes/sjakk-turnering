@@ -7,6 +7,7 @@ Et enkelt turneringssystem for sjakk på jobb. Frontend bygges med HTML, CSS og 
 - Alle-mot-alle-oppsett med fargefordeling og én fullpoengs-bye per spiller ved oddetall.
 - Standings: seier 1 poeng, remis 0,5, tap 0. Tiebreak: Buchholz, innbyrdes poeng, Sonneborn-Berger; helt like spillere deler plass.
 - Admin oppretter turneringer og spillere, deler ut personlige PIN-koder, genererer oppsett, retter resultater, modererer komplimenter og importerer/eksporterer backup.
+- Admin kan merke én eller flere spillere som konger. Tabellen viser et kongesymbol for hver seier mot en merket spiller; symbolene oppdateres når resultater eller merking endres.
 - Spillere logger inn med egen PIN og kan melde resultat for egne kamper. Innmeldt resultat blir offisielt umiddelbart; admin kan rette det.
 - Offentlige komplimenter viser avsender og mottaker. Anonyme komplimenter lagres uten avsender og viser bare mottaker og tekst. Dashboardets kompliment-feed viser kun anonyme meldinger. Ingen komplimenter inngår i poeng eller standings.
 - Dashboard har en lokal toggle for liggende/stående visning. Valget gjelder bare skjermen/nettleseren der det settes.
@@ -22,7 +23,7 @@ $env:SESSION_SECRET = "sett-en-tilfeldig-hemmelighet-pa-minst-32-tegn"
 npm.cmd start
 ```
 
-Åpne `http://localhost:8080`. Uten `AZURE_STORAGE_CONNECTION_STRING` lagres tilstanden i `.data/tournament-state.json`. Lokal fallback for admin-kode er `admin`; sett alltid egne verdier utenfor lokal utvikling. Spiller-PIN opprettes av admin og vises bare ved opprettelse eller tilbakestilling.
+Åpne `http://localhost:8080`. Uten `AZURE_STORAGE_CONNECTION_STRING` lagres tilstanden i `.data/tournament-state.json`. Lokal fallback for admin-kode er `admin`; sett alltid egne verdier utenfor lokal utvikling. Nye og tilbakestilte spiller-PIN-koder har fire sifre og vises bare ved opprettelse eller tilbakestilling. Tidligere sekssifrede PIN-koder fungerer inntil de tilbakestilles.
 
 Kjør testene:
 

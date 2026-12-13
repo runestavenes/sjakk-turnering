@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#173a2d">
-    <title>Play &amp; report | Chessboard</title>
+    <meta name="theme-color" content="#0f1923">
+    <title>Spill og rapporter | Sjakkturnering</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,14 +14,14 @@
     <script defer src="./js/score-entry.js"></script>
 </head>
 <body>
-    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">C</span><span>Chessboard<span class="brand-dot">.</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Dashboard</a><a class="active" href="./score.html">Play &amp; report</a><a href="./admin.html">Admin</a></nav><div class="topbar-actions"><span class="subtle-label">PLAYER ENTRY</span></div></header>
+    <header class="topbar"><a class="brand" href="./">Sjakkturnering</a><nav class="main-nav" aria-label="Hovedmeny"><a href="./">Oversikt</a><a class="active" href="./score.html">Spill og rapporter</a><a href="./admin.html">Administrasjon</a></nav><div class="topbar-actions"><span class="subtle-label">SPILLER</span></div></header>
     <main class="score-shell">
-        <div class="page-heading"><div><p class="eyebrow">YOUR TOURNAMENT</p><h1 id="score-tournament-title">Play &amp; report</h1></div><span class="round-pill" id="score-status">Loading</span></div>
+        <div class="page-heading"><div><p class="eyebrow">DIN TURNERING</p><h1 id="score-tournament-title">Spill og rapporter</h1></div><span class="round-pill" id="score-status">Laster</span></div>
         <section class="score-grid">
-            <section class="panel player-login-panel" id="player-login-panel"><div class="panel-heading"><div><p class="eyebrow">PLAYER SIGN IN</p><h2>Find your games</h2></div><span class="panel-number">01</span></div><form id="player-login-form" class="stack-form"><label>Your name<select id="player-select" required><option value="">Loading players…</option></select></label><label>Personal PIN<input id="player-pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6 digits"></label><button class="button button-primary" type="submit">Show my matches</button></form></section>
-            <section class="panel my-games-panel" id="my-games-panel" hidden><div class="panel-heading"><div><p class="eyebrow">YOUR BOARD</p><h2 id="player-greeting">My matches</h2></div><button class="button button-quiet" id="player-sign-out" type="button">Sign out</button></div><div class="my-match-list" id="my-match-list"></div></section>
-            <section class="panel compliment-form-panel"><div class="panel-heading"><div><p class="eyebrow">A GOOD WORD GOES FAR</p><h2>Send a compliment</h2></div><span class="panel-number">02</span></div><form id="compliment-form" class="stack-form" hidden><label>To<select id="compliment-recipient" required></select></label><label>Your message<textarea id="compliment-text" maxlength="300" rows="3" required placeholder="Write something kind…"></textarea><span class="field-hint">Up to 300 characters</span></label><label class="check-label"><input id="compliment-anonymous" type="checkbox"><span>Send anonymously</span></label><button class="button button-primary" type="submit">Send compliment</button></form><p class="help-text" id="compliment-login-note">Sign in with your player PIN to send a compliment.</p><p class="form-message" id="compliment-message" role="status"></p></section>
-            <section class="panel public-compliments-panel"><div class="panel-heading"><div><p class="eyebrow">KIND WORDS</p><h2>Recent compliments</h2></div></div><div id="score-compliments" class="compliment-list"><p class="empty-state">No compliments yet.</p></div></section>
+            <section class="panel player-login-panel" id="player-login-panel"><div class="panel-heading"><div><p class="eyebrow">SPILLERINNLOGGING</p><h2>Finn kampene dine</h2></div><span class="panel-number">01</span></div><form id="player-login-form" class="stack-form"><label>Navnet ditt<select id="player-select" required><option value="">Laster spillere…</option></select></label><label>Personlig PIN-kode<input id="player-pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="([0-9]{4}|[0-9]{6})" maxlength="6" required placeholder="4 sifre"></label><span class="field-hint">Tidligere sekssifrede PIN-koder fungerer til de nullstilles.</span><button class="button button-primary" type="submit">Vis kampene mine</button></form></section>
+            <section class="panel my-games-panel" id="my-games-panel" hidden><div class="panel-heading"><div><p class="eyebrow">DITT SJAKKBRETT</p><h2 id="player-greeting">Mine kamper</h2></div><button class="button button-quiet" id="player-sign-out" type="button">Logg ut</button></div><div class="my-match-list" id="my-match-list"></div></section>
+            <section class="panel compliment-form-panel"><div class="panel-heading"><div><p class="eyebrow">ET GODT ORD VARMER</p><h2>Send et kompliment</h2></div><span class="panel-number">02</span></div><form id="compliment-form" class="stack-form" hidden><label>Til<select id="compliment-recipient" required></select></label><label>Meldingen din<textarea id="compliment-text" maxlength="300" rows="3" required placeholder="Skriv noe hyggelig…"></textarea><span class="field-hint">Opptil 300 tegn</span></label><label class="check-label"><input id="compliment-anonymous" type="checkbox"><span>Send anonymt</span></label><button class="button button-primary" type="submit">Send kompliment</button></form><p class="help-text" id="compliment-login-note">Logg inn med PIN-koden din for å sende et kompliment.</p><p class="form-message" id="compliment-message" role="status"></p></section>
+            <section class="panel public-compliments-panel"><div class="panel-heading"><div><p class="eyebrow">HYGGELIGE ORD</p><h2>Siste komplimenter</h2></div></div><div id="score-compliments" class="compliment-list"><p class="empty-state">Ingen komplimenter ennå.</p></div></section>
         </section>
         <p class="form-message" id="score-message" role="status"></p>
     </main>
