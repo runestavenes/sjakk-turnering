@@ -12,12 +12,12 @@ function createId() {
 
 function createRoundRobin(players) {
     if (!Array.isArray(players) || players.length < 2) {
-        throw new Error('A tournament needs at least two players.');
+        throw new Error('En turnering trenger minst to spillere.');
     }
 
     const playerIds = players.map(player => player.id);
     if (new Set(playerIds).size !== playerIds.length || playerIds.some(id => !id)) {
-        throw new Error('Players must have unique IDs.');
+        throw new Error('Spillere må ha unike ID-er.');
     }
 
     const rotation = [...players];
@@ -69,6 +69,8 @@ function calculateStandings(players, matches) {
     const standings = new Map(players.map(player => [player.id, {
         playerId: player.id,
         name: player.name,
+        isKing: player.isKing === true,
+        kingVictories: [],
         points: 0,
         wins: 0,
         draws: 0,
@@ -104,10 +106,12 @@ function calculateStandings(players, matches) {
             white.points += 1;
             white.wins += 1;
             black.losses += 1;
+            if (black.isKing) white.kingVictories.push(black.playerId);
         } else if (match.result === RESULTS.BLACK_WIN) {
             black.points += 1;
             black.wins += 1;
             white.losses += 1;
+            if (white.isKing) black.kingVictories.push(white.playerId);
         } else if (match.result === RESULTS.DRAW) {
             white.points += 0.5;
             black.points += 0.5;

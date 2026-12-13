@@ -14,7 +14,7 @@ function hashPin(pin, salt = crypto.randomBytes(16).toString('hex')) {
 }
 
 function verifyPin(pin, credentials) {
-    if (typeof pin !== 'string' || !/^\d{6}$/.test(pin) || !credentials?.salt || !credentials?.hash) return false;
+    if (typeof pin !== 'string' || !/^(?:\d{4}|\d{6})$/.test(pin) || !credentials?.salt || !credentials?.hash) return false;
     const actual = crypto.scryptSync(pin, credentials.salt, 32).toString('hex');
     return safeEqual(actual, credentials.hash);
 }
@@ -52,7 +52,7 @@ function requireScope(scope, secret) {
     return (req, res, next) => {
         const identity = verifyToken(bearerToken(req), secret);
         if (!identity || identity.scope !== scope) {
-            return res.status(401).json({ error: 'Authentication required.' });
+            return res.status(401).json({ error: 'Du må logge inn.' });
         }
         req.identity = identity;
         next();
