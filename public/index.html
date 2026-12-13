@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173a2d">
+    <title>Chessboard | Tournament</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./config.js"></script>
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/dashboard.js"></script>
+</head>
+<body class="dashboard-page">
+    <header class="topbar">
+        <a class="brand" href="./" aria-label="Chessboard home"><span class="brand-mark">C</span><span>Chessboard<span class="brand-dot">.</span></span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="active" href="./">Dashboard</a>
+            <a href="./score.html">Play &amp; report</a>
+            <a href="./admin.html">Admin</a>
+        </nav>
+        <div class="topbar-actions"><span class="live-state"><span></span> Live</span><button class="icon-button" id="orientation-toggle" type="button" aria-pressed="false" title="Toggle portrait display">↕ <span>Portrait view</span></button></div>
+    </header>
+    <main class="dashboard-shell">
+        <div class="page-heading">
+            <div><p class="eyebrow" id="tournament-status">WORKPLACE TOURNAMENT</p><h1 id="tournament-name">Loading tournament</h1></div>
+            <div class="heading-meta"><span class="round-pill" id="round-label">Round --</span><span class="updated-label" id="updated-at">Connecting…</span></div>
+        </div>
+        <section class="dashboard-grid" aria-live="polite">
+            <section class="panel standings-panel">
+                <div class="panel-heading"><div><p class="eyebrow">THE FIELD</p><h2>Standings</h2></div><span class="subtle-label" id="player-count">0 players</span></div>
+                <div class="table-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Player</th><th>Pts</th><th>Played</th><th>Buchholz</th></tr></thead><tbody id="standings-body"><tr><td colspan="5" class="empty-cell">Waiting for tournament data…</td></tr></tbody></table></div>
+            </section>
+            <section class="panel round-panel">
+                <div class="panel-heading"><div><p class="eyebrow">ON THE BOARDS</p><h2 id="round-title">Current pairings</h2></div><span class="round-marker" id="round-marker">--</span></div>
+                <div class="pairing-list" id="pairing-list"><p class="empty-state">Pairings will appear here.</p></div>
+            </section>
+            <section class="panel results-panel">
+                <div class="panel-heading"><div><p class="eyebrow">RECENTLY PLAYED</p><h2>Latest results</h2></div></div>
+                <div class="result-list" id="recent-results"><p class="empty-state">No results yet.</p></div>
+            </section>
+            <section class="panel compliments-panel">
+                <div class="panel-heading"><div><p class="eyebrow">GOOD WORDS</p><h2>Anonymous compliments</h2></div><span class="spark-mark">✳</span></div>
+                <div class="compliment-list" id="anonymous-compliments"><p class="empty-state">No anonymous compliments yet.</p></div>
+            </section>
+        </section>
+        <p class="dashboard-error" id="dashboard-error" role="status"></p>
+    </main>
+</body>
+</html>

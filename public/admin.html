@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173a2d">
+    <title>Admin | Chessboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./config.js"></script>
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/admin.js"></script>
+</head>
+<body>
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">C</span><span>Chessboard<span class="brand-dot">.</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Dashboard</a><a href="./score.html">Play &amp; report</a><a class="active" href="./admin.html">Admin</a></nav><div class="topbar-actions"><span class="admin-indicator">ADMIN</span></div></header>
+    <main class="admin-shell">
+        <div class="page-heading"><div><p class="eyebrow">TOURNAMENT CONTROL</p><h1>Admin desk</h1></div><div class="heading-meta"><span class="updated-label">Settings and results</span></div></div>
+        <section class="panel login-panel" id="admin-login-panel"><div class="panel-heading"><div><p class="eyebrow">SECURE ACCESS</p><h2>Administrator sign in</h2></div></div><form id="admin-login-form" class="inline-form"><label>Admin code<input id="admin-code" type="password" autocomplete="current-password" required></label><button class="button button-primary" type="submit">Unlock admin</button></form></section>
+        <div id="admin-workspace" hidden>
+            <div class="admin-toolbar"><label class="select-label">Tournament<select id="tournament-select"></select></label><div class="toolbar-actions"><button class="button button-secondary" id="new-tournament-button" type="button">New tournament</button><button class="button button-secondary" id="backup-export" type="button">Export backup</button><label class="button button-secondary file-button">Import backup<input id="backup-import" type="file" accept="application/json"></label><button class="button button-quiet" id="admin-logout" type="button">Sign out</button></div></div>
+            <section class="admin-grid">
+                <section class="panel admin-main-panel"><div class="panel-heading"><div><p class="eyebrow">ROSTER &amp; PAIRINGS</p><h2 id="admin-tournament-title">Tournament setup</h2></div><button class="button button-primary" id="generate-schedule" type="button">Generate all-play-all</button></div><form id="add-player-form" class="inline-form compact-form"><label>Player name<input id="new-player-name" maxlength="60" required placeholder="Name"></label><button class="button button-secondary" type="submit">Add player</button></form><div id="new-player-pin" class="pin-notice" hidden></div><div id="players-list" class="players-list"></div></section>
+                <section class="panel admin-status-panel"><div class="panel-heading"><div><p class="eyebrow">TOURNAMENT</p><h2>Lifecycle</h2></div></div><form id="rename-tournament-form" class="stack-form"><label>Tournament name<input id="rename-tournament" maxlength="80" required></label><button class="button button-secondary" type="submit">Save name</button></form><div class="lifecycle-actions"><button class="button button-secondary" id="activate-tournament" type="button">Make active</button><button class="button button-secondary" id="complete-tournament" type="button">Mark complete</button></div><p class="help-text">Creating a new event archives the active one. Previous tournaments remain available in the selector.</p></section>
+                <section class="panel matches-admin-panel"><div class="panel-heading"><div><p class="eyebrow">OFFICIAL RECORD</p><h2>Schedule &amp; results</h2></div><span class="subtle-label" id="match-count">0 matches</span></div><div class="admin-matches" id="admin-matches"><p class="empty-state">Generate a schedule to get started.</p></div></section>
+                <section class="panel compliments-admin-panel"><div class="panel-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Compliment moderation</h2></div></div><div class="admin-compliments" id="admin-compliments"><p class="empty-state">No compliments to review.</p></div></section>
+            </section>
+        </div>
+        <p class="form-message" id="admin-message" role="status"></p>
+    </main>
+</body>
+</html>
