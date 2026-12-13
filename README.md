@@ -48,6 +48,8 @@ Aktiver GitHub Pages med GitHub Actions og konfigurer:
 - Repository variable `AZURE_WEBAPP_NAME`: App Service-navnet fra Terraform.
 - Repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` og `AZURE_SUBSCRIPTION_ID`, med federert OIDC-identitet satt opp for GitHub Actions.
 
+OIDC-identitetens subject må samsvare nøyaktig med GitHub-tokenets subject for `main`; GitHub kan inkludere uforanderlige eier- og repository-ID-er i dette.
+
 Deploy-workflowene er separate: `.github/workflows/deploy-pages.yml` og `.github/workflows/deploy-api.yml`. Pages-origin i Terraform må samsvare nøyaktig med domenet som nettleseren bruker, for eksempel `https://<owner>.github.io`. Ingen hemmeligheter legges i Pages-artefakten.
 
 ## Sikkerhet og data

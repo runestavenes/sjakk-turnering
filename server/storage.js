@@ -53,7 +53,7 @@ function createAzureStore(connectionString, containerName) {
                 conditions: { ifNoneMatch: '*' }
             });
         } catch (error) {
-            if (error.statusCode !== 412) throw error;
+            if (error.statusCode !== 412 && !(error.statusCode === 409 && error.code === 'BlobAlreadyExists')) throw error;
         }
     }
 
